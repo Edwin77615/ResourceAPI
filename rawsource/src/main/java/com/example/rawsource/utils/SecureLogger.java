@@ -16,8 +16,21 @@ public class SecureLogger {
     }
 
     public static void info(String message, Object... args) {
+        // Sanitize the message first
         String sanitizedMessage = SecureLogFilter.sanitizeLogMessage(message);
-        logger.info(sanitizeArgs(sanitizedMessage, args));
+        
+        // Sanitize the arguments
+        Object[] sanitizedArgs = new Object[args.length];
+        for (int i = 0; i < args.length; i++) {
+            if (args[i] != null) {
+                sanitizedArgs[i] = SecureLogFilter.sanitizeLogMessage(args[i].toString());
+            } else {
+                sanitizedArgs[i] = null;
+            }
+        }
+        
+        // Use SLF4J logger directly with sanitized message and args
+        logger.info(sanitizedMessage, sanitizedArgs);
     }
     
     public static void warn(String message) {
@@ -25,24 +38,25 @@ public class SecureLogger {
     }
     
     public static void warn(String message, Object... args) {
+        // Sanitize the message first
         String sanitizedMessage = SecureLogFilter.sanitizeLogMessage(message);
-        logger.warn(sanitizeArgs(sanitizedMessage, args));
+        
+        // Sanitize the arguments
+        Object[] sanitizedArgs = new Object[args.length];
+        for (int i = 0; i < args.length; i++) {
+            if (args[i] != null) {
+                sanitizedArgs[i] = SecureLogFilter.sanitizeLogMessage(args[i].toString());
+            } else {
+                sanitizedArgs[i] = null;
+            }
+        }
+        
+        // Use SLF4J logger directly with sanitized message and args
+        logger.warn(sanitizedMessage, sanitizedArgs);
     }
     
     public static void error(String message, Throwable throwable) {
         logger.error(SecureLogFilter.sanitizeLogMessage(message), throwable);
     }
-    
-    private static String sanitizeArgs(String message, Object... args) {
-        if (args == null || args.length == 0) return message;
-        
-        Object[] sanitizedArgs = new Object[args.length];
-        for (int i = 0; i < args.length; i++) {
-            if (args[i] != null) {
-                sanitizedArgs[i] = SecureLogFilter.sanitizeLogMessage(args[i].toString());
-            }
-        }
-        
-        return String.format(message, sanitizedArgs);
-    }
 }
+
