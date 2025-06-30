@@ -53,7 +53,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/users/**").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/products/**").hasAuthority("PROVIDER")
                         .requestMatchers(HttpMethod.PUT, "/api/products/**").hasAuthority("PROVIDER")
-                        .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasAuthority("PROVIDER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasAnyAuthority("PROVIDER", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/products/**").hasAnyAuthority("ADMIN", "BUYER", "PROVIDER")
                         .anyRequest().authenticated()
                 )
